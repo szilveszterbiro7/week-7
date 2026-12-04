@@ -1,4 +1,5 @@
-TextureRect
-VBoxContainer
 Button
 Label
+Panel
+TextureRect
+VBoxContainer
