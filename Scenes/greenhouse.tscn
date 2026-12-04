@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bk2cac8qtmvj6"]
+
+[ext_resource type="Script" uid="uid://bbh8irv10v80t" path="res://Scenes/greenhouse.gd" id="1_lb1qo"]
+[ext_resource type="Texture2D" uid="uid://d2tgyu8xbvctt" path="res://Assets/background.png" id="2_u14s0"]
+[ext_resource type="Texture2D" uid="uid://bqs5a4cc3geo5" path="res://Assets/Soil.png" id="3_suw35"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l52fl"]
+texture = ExtResource("3_suw35")
+
+[node name="Greenhouse" type="Control" unique_id=172172417]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lb1qo")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=72691916]
+layout_mode = 0
+offset_right = 1148.0
+offset_bottom = 648.0
+texture = ExtResource("2_u14s0")
+expand_mode = 1
+
+[node name="Sell" type="Button" parent="." unique_id=239663357]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 589.0
+offset_right = 407.0
+offset_bottom = 616.0
+
+[node name="Bed" type="Button" parent="." unique_id=964759857]
+layout_mode = 0
+offset_left = 201.0
+offset_top = 62.0
+offset_right = 338.0
+offset_bottom = 157.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_l52fl")
+
+[node name="OrderLabel" type="Label" parent="." unique_id=2070982914]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 534.0
+offset_right = 451.0
+offset_bottom = 578.0
+
+[node name="InventoryLabel" type="Label" parent="." unique_id=89625205]
+layout_mode = 0
+offset_left = 728.0
+offset_top = 624.0
+offset_right = 1343.0
+offset_bottom = 647.0
