@@ -31,6 +31,8 @@ var order_cabbages:=0
 var cabbage_seeds:=0
 var selected_crop:="Carrot"
 var cabbages:=0
+var game_started:=false
+var bought_cabbage:=false
 
 func _ready():
 	for i in range(beds.get_child_count()):
@@ -107,6 +109,9 @@ func _on_buy_bed_pressed():
 	beds.get_child(beds_owned).show()
 	beds_owned+=1
 	update_inventory()
+	if beds_owned==2:
+		shop_panel.hide()
+		show_cutscene("A second garden bed! Then we can invite the folks at the end of the lane too.\nI'll put another bench by the table.", "Back to the farm")
 func get_bed_price():
 	return ceili(FIRST_BED_PRICE*pow(PRICE_MULTI,beds_owned-1))
 func new_order():
@@ -117,14 +122,17 @@ func new_order():
 		amount=randi_range(2,5)
 	order_carrots=amount
 	order_cabbages=0
-	if cabbages>0:
+	if bought_cabbage:
+		var cabbage_limit:=1
+		if beds_owned>=4:
+			cabbage_limit=3
 		var order_type:=randi_range(1,3)
 		if order_type==2:
 			order_carrots=0
-			order_cabbages=mini(amount,cabbages)
-		elif order_type==3 and amount>=2:
-			order_cabbages=randi_range(1,mini(cabbages,amount-1))
-			order_carrots=amount-order_cabbages
+			order_cabbages=mini(1,cabbage_limit)
+		elif order_type==3:
+			order_cabbages=randi_range(1,cabbage_limit)
+			order_carrots=maxi(1,amount-order_cabbages)
 	var items:=""
 	if order_carrots>0:
 		items="%d carrot"%order_carrots
@@ -143,6 +151,10 @@ func _on_buy_cabbage_pressed():
 		return
 	coins-=CABBAGE_PACK_PRICE
 	cabbage_seeds+=10
+	if not bought_cabbage:
+		bought_cabbage=true
+		shop_panel.hide()
+		show_cutscene("Cabbage seeds! I'll fetch my biggest soup pot.\nLet me know when that first head of cabbage is ready.", "Back to the farm")
 	update_inventory()
 func _on_crop_harvested(crop:String):
 	if crop=="Cabbage":
@@ -157,5 +169,7 @@ func show_cutscene(message:String, button_text:String):
 	continue_button.grab_focus()
 func _on_continue_pressed():
 	cutscene.hide()
-	new_order()
+	if not game_started:
+		game_started=true
+		new_order()
 	update_inventory()
