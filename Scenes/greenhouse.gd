@@ -18,6 +18,7 @@ const CABBAGE_PRICE:=5
 @onready var buy_bed=$ShopPanel/BuyBed
 @onready var buy_cabbage=$ShopPanel/BuyCabbage
 @onready var crop_button=$CropButton
+@onready var order_progress=$OrderProgress
 
 var beds_owned:=1
 var carrots:=0
@@ -58,6 +59,14 @@ func update_inventory():
 	crop_button.disabled=cabbage_seeds==0
 	buy_cabbage.disabled=coins<CABBAGE_PACK_PRICE
 	sell.disabled=carrots<order_carrots or cabbages<order_cabbages
+	var progress:=""
+	if order_carrots>0:
+		progress="Carrots: %d/%d"%[mini(carrots,order_carrots), order_carrots]
+	if order_cabbages>0:
+		if order_carrots>0:
+			progress+="   "
+		progress+="Cabbages: %d/%d"%[mini(cabbages, order_cabbages), order_cabbages]
+	order_progress.text=progress
 	if beds_owned>=mini(MAX_BEDS,beds.get_child_count()):
 		buy_bed.text="All beds purchased!"
 		buy_bed.disabled=true
@@ -97,7 +106,7 @@ func get_bed_price():
 	return ceili(FIRST_BED_PRICE*pow(PRICE_MULTI,beds_owned-1))
 func new_order():
 	var amount:=1
-	if beds_owned>=1:
+	if beds_owned>=4:
 		amount=randi_range(3,7)
 	elif beds_owned>=2:
 		amount=randi_range(2,5)
@@ -115,12 +124,13 @@ func new_order():
 	if order_carrots>0:
 		items="%d carrot"%order_carrots
 		if order_carrots>1:
-			items+="s "
+			items+="s"
 	if order_cabbages>0:
-		items+=" and "
-	items+="%d cabbage"%order_cabbages
-	if order_cabbages>1:
-		items+="s"
+		if order_carrots>0:
+			items+=" and "
+		items+=" %d cabbage"%order_cabbages
+		if order_cabbages>1:
+			items+="s"
 	var reward:=order_carrots*CARROT_PRICE+order_cabbages*CABBAGE_PRICE
 	order_label.text="Baker's order: %s for %d coins"%[items, reward]
 func _on_buy_cabbage_pressed():
