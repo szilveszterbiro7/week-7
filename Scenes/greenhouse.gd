@@ -19,6 +19,9 @@ const CABBAGE_PRICE:=5
 @onready var buy_cabbage=$ShopPanel/BuyCabbage
 @onready var crop_button=$CropButton
 @onready var order_progress=$OrderProgress
+@onready var cutscene=$Cutscene
+@onready var dialogue_text=$Cutscene/DialoguePanel/DialogueText
+@onready var continue_button=$Cutscene/DialoguePanel/ContinueButton
 
 var beds_owned:=1
 var carrots:=0
@@ -45,6 +48,8 @@ func _ready():
 	buy_cabbage.text="10 cabbage seeds - %d coins"%CABBAGE_PACK_PRICE
 	buy_cabbage.pressed.connect(_on_buy_cabbage_pressed)
 	update_inventory()
+	continue_button.pressed.connect(_on_continue_pressed)
+	show_cutscene("Everyone’s bringing a chair tonight. I promised I’d bring the food.\nCould you pull a carrot for my first batch of rolls?", "Let's bake!")
 func _on_sell_pressed():
 	if carrots<order_carrots or cabbages<order_cabbages:
 		return
@@ -144,4 +149,13 @@ func _on_crop_harvested(crop:String):
 		cabbages+=1
 	else:
 		carrots+=1
+	update_inventory()
+func show_cutscene(message:String, button_text:String):
+	dialogue_text.text=message
+	continue_button.text=button_text
+	cutscene.show()
+	continue_button.grab_focus()
+func _on_continue_pressed():
+	cutscene.hide()
+	new_order()
 	update_inventory()
