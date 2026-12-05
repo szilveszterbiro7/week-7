@@ -1,11 +1,13 @@
 extends Control
 
 
-const CARROT_PRICE:=3
+const CARROT_PRICE:=2
 const GardenBed=preload("res://Scenes/bed.gd")
-const FIRST_BED_PRICE:=15
+const FIRST_BED_PRICE:=10
 const PRICE_MULTI:=1.5
 const MAX_BEDS:=16
+const CABBAGE_PACK_PRICE:=10
+const CABBAGE_PRICE:=5
 
 @onready var inventory_label=$InventoryLabel
 @onready var beds=$Beds
@@ -14,33 +16,48 @@ const MAX_BEDS:=16
 @onready var shop_button=$ShopButton
 @onready var shop_panel=$ShopPanel
 @onready var buy_bed=$ShopPanel/BuyBed
+@onready var buy_cabbage=$ShopPanel/BuyCabbage
+@onready var crop_button=$CropButton
 
 var beds_owned:=1
 var carrots:=0
 var coins:=0
+var order_carrots:=1
+var order_cabbages:=0
+var cabbage_seeds:=0
+var selected_crop:="Carrot"
+var cabbages:=0
 
 func _ready():
 	for i in range(beds.get_child_count()):
 		var garden_bed:GardenBed=beds.get_child(i)
-		garden_bed.harvested.connect(_on_carrot_harvested)
+		garden_bed.plant_requested.connect(_on_plant_requested.bind(garden_bed))
+		garden_bed.harvested.connect(_on_crop_harvested)
 		garden_bed.visible=i<beds_owned
 	shop_panel.hide()
 	shop_button.pressed.connect(_on_shop_pressed)
+	crop_button.pressed.connect(_on_crop_button_pressed)
 	sell.pressed.connect(_on_sell_pressed)
-	order_label.text="Baker's order: 1 carrot for %d coins" % CARROT_PRICE
-	sell.text="Deliver 1 carrot."
+	sell.text="Deliver order."
+	new_order()
 	buy_bed.pressed.connect(_on_buy_bed_pressed)
+	buy_cabbage.text="10 cabbage seeds - %d coins"%CABBAGE_PACK_PRICE
+	buy_cabbage.pressed.connect(_on_buy_cabbage_pressed)
 	update_inventory()
-
 func _on_sell_pressed():
-	if carrots<1:
+	if carrots<order_carrots or cabbages<order_cabbages:
 		return
-	carrots-=1
-	coins+=CARROT_PRICE
+	carrots-=order_carrots
+	cabbages-=order_cabbages
+	coins+=order_carrots*CARROT_PRICE+order_cabbages*CABBAGE_PRICE
+	new_order()
 	update_inventory()
 func update_inventory():
-	inventory_label.text="Carrots: %d    Coins: %d"%[carrots, coins]
-	sell.disabled=carrots<1
+	inventory_label.text="Carrots: %d    Cabbages: %d    Coins: %d    Cabbage seeds: %d"%[carrots, cabbages, coins, cabbage_seeds]
+	crop_button.text="Planting: "+selected_crop
+	crop_button.disabled=cabbage_seeds==0
+	buy_cabbage.disabled=coins<CABBAGE_PACK_PRICE
+	sell.disabled=carrots<order_carrots or cabbages<order_cabbages
 	if beds_owned>=mini(MAX_BEDS,beds.get_child_count()):
 		buy_bed.text="All beds purchased!"
 		buy_bed.disabled=true
@@ -50,8 +67,20 @@ func update_inventory():
 		buy_bed.disabled=coins<price
 func _on_shop_pressed():
 	shop_panel.visible=not shop_panel.visible
-func _on_carrot_harvested():
-	carrots+=1
+func _on_crop_button_pressed():
+	if selected_crop=="Carrot":
+		if cabbage_seeds==0:
+			return
+		selected_crop="Cabbage"
+	else:
+		selected_crop="Carrot"
+	update_inventory()
+func _on_plant_requested(garden_bed:GardenBed):
+	garden_bed.plant(selected_crop)
+	if selected_crop=="Cabbage":
+		cabbage_seeds-=1
+		if cabbage_seeds==0:
+			selected_crop="Carrot"
 	update_inventory()
 func _on_buy_bed_pressed():
 	var limit:=mini(MAX_BEDS,beds.get_child_count())
@@ -66,3 +95,43 @@ func _on_buy_bed_pressed():
 	update_inventory()
 func get_bed_price():
 	return ceili(FIRST_BED_PRICE*pow(PRICE_MULTI,beds_owned-1))
+func new_order():
+	var amount:=1
+	if beds_owned>=1:
+		amount=randi_range(3,7)
+	elif beds_owned>=2:
+		amount=randi_range(2,5)
+	order_carrots=amount
+	order_cabbages=0
+	if cabbages>0:
+		var order_type:=randi_range(1,3)
+		if order_type==2:
+			order_carrots=0
+			order_cabbages=mini(amount,cabbages)
+		elif order_type==3 and amount>=2:
+			order_cabbages=randi_range(1,mini(cabbages,amount-1))
+			order_carrots=amount-order_cabbages
+	var items:=""
+	if order_carrots>0:
+		items="%d carrot"%order_carrots
+		if order_carrots>1:
+			items+="s "
+	if order_cabbages>0:
+		items+=" and "
+	items+="%d cabbage"%order_cabbages
+	if order_cabbages>1:
+		items+="s"
+	var reward:=order_carrots*CARROT_PRICE+order_cabbages*CABBAGE_PRICE
+	order_label.text="Baker's order: %s for %d coins"%[items, reward]
+func _on_buy_cabbage_pressed():
+	if coins<CABBAGE_PACK_PRICE:
+		return
+	coins-=CABBAGE_PACK_PRICE
+	cabbage_seeds+=10
+	update_inventory()
+func _on_crop_harvested(crop:String):
+	if crop=="Cabbage":
+		cabbages+=1
+	else:
+		carrots+=1
+	update_inventory()
