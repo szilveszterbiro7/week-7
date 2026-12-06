@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bh0mhvci2n57d"]
+
+[ext_resource type="Script" uid="uid://b5semexytarcf" path="res://Scenes/win_screen.gd" id="1_a00f1"]
+[ext_resource type="Texture2D" uid="uid://bhkv2rqytf24v" path="res://Assets/winscreen.png" id="2_awi1s"]
+
+[node name="WinScreen" type="Control" unique_id=764471689]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a00f1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=707275032]
+layout_mode = 0
+offset_right = 1150.0
+offset_bottom = 650.0
+texture = ExtResource("2_awi1s")
+expand_mode = 1
+
+[node name="MainMenu" type="Button" parent="." unique_id=905011102]
+layout_mode = 0
+offset_left = 457.0
+offset_top = 245.0
+offset_right = 677.0
+offset_bottom = 301.0
+theme_override_font_sizes/font_size = 25
+text = "MAIN MENU"
+
+[node name="PlayAgain" type="Button" parent="." unique_id=1762416527]
+layout_mode = 0
+offset_left = 454.0
+offset_top = 346.0
+offset_right = 676.0
+offset_bottom = 396.0
+theme_override_font_sizes/font_size = 25
+text = "PLAY AGAIN
+"
+
+[node name="Title" type="Label" parent="." unique_id=1508490358]
+layout_mode = 0
+offset_right = 1149.0
+offset_bottom = 141.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.17254902, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 50
+text = "The supper is served!
+You win!"
+horizontal_alignment = 1

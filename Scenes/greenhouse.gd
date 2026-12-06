@@ -70,6 +70,8 @@ func _on_sell_pressed():
 	cabbages-=order_cabbages
 	coins+=order_carrots*CARROT_PRICE+order_cabbages*CABBAGE_PRICE
 	orders_completed+=1
+	if check_win():
+		return
 	new_order()
 	update_inventory()
 func update_inventory():
@@ -120,6 +122,8 @@ func _on_buy_bed_pressed():
 	coins-=price
 	beds.get_child(beds_owned).show()
 	beds_owned+=1
+	if check_win():
+		return
 	update_inventory()
 	if beds_owned==2:
 		shop_panel.hide()
@@ -173,6 +177,8 @@ func _on_buy_cabbage_pressed():
 	cabbage_seeds+=10
 	if not bought_cabbage:
 		bought_cabbage=true
+		if check_win():
+			return
 		shop_panel.hide()
 		show_cutscene("Cabbage seeds! I'll fetch my biggest soup pot.\nLet me know when that first head of cabbage is ready.", "Back to the farm")
 	update_inventory()
@@ -208,3 +214,8 @@ func _process(delta):
 		show_cutscene("We missed the order, and the guests are arriving.\nShall we try the supper again?", "Try again")
 func _on_table_pressed():
 	table_panel.open_table(bought_cabbage, orders_completed,beds_owned)
+func check_win():
+	if orders_completed>=30 and beds_owned>=10 and bought_cabbage:
+		get_tree().change_scene_to_file("res://Scenes/win_screen.tscn")
+		return true
+	return false
