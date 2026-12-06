@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c7mdbkm7fuepq"]
+
+[ext_resource type="Script" uid="uid://dybigesl3hc2m" path="res://Scenes/audio_manager.gd" id="1_hhwve"]
+[ext_resource type="AudioStream" uid="uid://yaswbxrsknka" path="res://Assets/Sounds/BackgroundMusic.mp3" id="2_qixve"]
+[ext_resource type="AudioStream" uid="uid://ullaf052ats4" path="res://Assets/Sounds/button.mp3" id="3_0hehx"]
+
+[node name="AudioManager" type="Node" unique_id=973862790]
+script = ExtResource("1_hhwve")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=353277991]
+stream = ExtResource("2_qixve")
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=2036398218]
+stream = ExtResource("3_0hehx")
