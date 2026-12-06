@@ -24,6 +24,8 @@ const CABBAGE_PRICE:=5
 @onready var continue_button=$Cutscene/DialoguePanel/ContinueButton
 @onready var time_label=$TimeLabel
 @onready var loss_title=$Cutscene/LossTitle
+@onready var table_button=$TableButton
+@onready var table_panel=$TablePanel
 
 var beds_owned:=1
 var carrots:=0
@@ -37,6 +39,7 @@ var game_started:=false
 var bought_cabbage:=false
 var time_left:=0.0
 var game_over:=false
+var orders_completed:=0
 
 func _ready():
 	for i in range(beds.get_child_count()):
@@ -56,6 +59,8 @@ func _ready():
 	update_inventory()
 	continue_button.pressed.connect(_on_continue_pressed)
 	show_cutscene("Everyone’s bringing a chair tonight. I promised I’d bring the food.\nCould you pull a carrot for my first batch of rolls?", "Let's bake!")
+	table_panel.hide()
+	table_button.pressed.connect(_on_table_pressed)
 func _on_sell_pressed():
 	if game_over:
 		return
@@ -64,6 +69,7 @@ func _on_sell_pressed():
 	carrots-=order_carrots
 	cabbages-=order_cabbages
 	coins+=order_carrots*CARROT_PRICE+order_cabbages*CABBAGE_PRICE
+	orders_completed+=1
 	new_order()
 	update_inventory()
 func update_inventory():
@@ -118,6 +124,9 @@ func _on_buy_bed_pressed():
 	if beds_owned==2:
 		shop_panel.hide()
 		show_cutscene("A second garden bed! Then we can invite the folks at the\nend of the lane too. I'll put another bench by the table.", "Back to the farm")
+	elif beds_owned==5:
+		shop_panel.hide()
+		show_cutscene("Five garden beds! Remember that first carrot you grew?\nNow there's enough for a whole carrot pie. I saved you the first slice.", "Back to the farm")
 func get_bed_price():
 	return ceili(FIRST_BED_PRICE*pow(PRICE_MULTI,beds_owned-1))
 func new_order():
@@ -185,7 +194,7 @@ func _on_continue_pressed():
 		new_order()
 	update_inventory()
 func _process(delta):
-	if not game_started or game_over or cutscene.visible:
+	if not game_started or game_over or cutscene.visible or table_panel.visible:
 		return
 	time_left=maxf(0.0,time_left-delta)
 	time_label.text="Time left: %d s"%ceili(time_left)
@@ -194,3 +203,5 @@ func _process(delta):
 		shop_panel.hide()
 		loss_title.show()
 		show_cutscene("We missed the order, and the guests are arriving.\nShall we try the supper again?", "Try again")
+func _on_table_pressed():
+	table_panel.open_table(bought_cabbage, orders_completed,beds_owned)

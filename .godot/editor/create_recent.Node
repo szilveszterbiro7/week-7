@@ -1,6 +1,7 @@
-Label
-Button
-Panel
 TextureRect
+Button
+Sprite2D
 Node2D
+Panel
+Label
 VBoxContainer

@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://dg3dbb6cgbmhx"]
+
+[ext_resource type="Script" uid="uid://cfhs457psvo7l" path="res://Scenes/table.gd" id="1_0xndo"]
+[ext_resource type="Texture2D" uid="uid://cb88bu7umrr4b" path="res://Assets/table.png" id="1_4ppvu"]
+[ext_resource type="Texture2D" uid="uid://dvkwjy2ojrwij" path="res://Assets/pot.png" id="2_r4jc3"]
+[ext_resource type="Texture2D" uid="uid://ck3oe172ft2cu" path="res://Assets/plate.png" id="4_xqsq7"]
+[ext_resource type="Texture2D" uid="uid://c632vo6m1je57" path="res://Assets/food1.png" id="5_xqsq7"]
+[ext_resource type="Texture2D" uid="uid://c5pki4031k3ga" path="res://Assets/pie.png" id="6_5cpa6"]
+
+[node name="TablePanel" type="Panel" unique_id=636007241]
+offset_left = 3.0
+offset_top = 31.0
+offset_right = 1152.0
+offset_bottom = 646.0
+script = ExtResource("1_0xndo")
+
+[node name="Table" type="TextureRect" parent="." unique_id=1286137719]
+layout_mode = 0
+offset_top = -31.0
+offset_right = 1151.0
+offset_bottom = 625.0
+texture = ExtResource("1_4ppvu")
+
+[node name="Pot" type="TextureRect" parent="." unique_id=985401019]
+layout_mode = 0
+offset_left = 393.0
+offset_top = 109.0
+offset_right = 763.0
+offset_bottom = 474.0
+texture = ExtResource("2_r4jc3")
+expand_mode = 1
+
+[node name="Plates" type="Node2D" parent="." unique_id=1285855455]
+
+[node name="Plate1" type="Sprite2D" parent="Plates" unique_id=1658926327]
+position = Vector2(1057.0001, 292)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="Plate2" type="Sprite2D" parent="Plates" unique_id=973959764]
+position = Vector2(961.0001, 67)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="Plate3" type="Sprite2D" parent="Plates" unique_id=957814725]
+position = Vector2(725, 61)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="Plate4" type="Sprite2D" parent="Plates" unique_id=1577737444]
+position = Vector2(386.00003, 59)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="Plate5" type="Sprite2D" parent="Plates" unique_id=393410375]
+position = Vector2(161.00002, 59)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="Plate6" type="Sprite2D" parent="Plates" unique_id=358629470]
+position = Vector2(99, 278)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="Plate7" type="Sprite2D" parent="Plates" unique_id=1141377694]
+position = Vector2(159, 522)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="Plate8" type="Sprite2D" parent="Plates" unique_id=385310018]
+position = Vector2(388, 528)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="Plate9" type="Sprite2D" parent="Plates" unique_id=1305757937]
+position = Vector2(720, 530)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="Plate10" type="Sprite2D" parent="Plates" unique_id=1965824451]
+position = Vector2(956, 526)
+scale = Vector2(0.35569847, 0.32582718)
+texture = ExtResource("4_xqsq7")
+
+[node name="BackButton" type="Button" parent="." unique_id=28859389]
+layout_mode = 0
+offset_left = 942.0
+offset_top = 570.0
+offset_right = 1150.0
+offset_bottom = 623.0
+theme_override_font_sizes/font_size = 25
+text = "Back to farm"
+
+[node name="Rolls" type="TextureRect" parent="." unique_id=129845748]
+layout_mode = 0
+offset_left = 751.0
+offset_top = 159.0
+offset_right = 972.0
+offset_bottom = 408.0
+texture = ExtResource("5_xqsq7")
+expand_mode = 1
+
+[node name="Pie" type="TextureRect" parent="." unique_id=664260248]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 189.0
+offset_right = 393.0
+offset_bottom = 390.0
+texture = ExtResource("6_5cpa6")
+expand_mode = 1

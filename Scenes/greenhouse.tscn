@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bqs5a4cc3geo5" path="res://Assets/Soil.png" id="3_suw35"]
 [ext_resource type="Script" uid="uid://dgouc6dmxb5co" path="res://Scenes/bed.gd" id="4_l52fl"]
 [ext_resource type="Texture2D" uid="uid://dddpepeinctdt" path="res://Assets/baker.png" id="5_sr62q"]
+[ext_resource type="PackedScene" uid="uid://dg3dbb6cgbmhx" path="res://Scenes/table.tscn" id="5_yiaio"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l52fl"]
 texture = ExtResource("3_suw35")
@@ -251,10 +252,10 @@ offset_bottom = 165.0
 
 [node name="ShopPanel" type="Panel" parent="." unique_id=808939316]
 layout_mode = 0
-offset_left = -26.0
-offset_top = -5.0
-offset_right = 1187.0
-offset_bottom = 661.0
+offset_left = -24.0
+offset_top = -10.0
+offset_right = 1189.0
+offset_bottom = 656.0
 
 [node name="BuyBed" type="Button" parent="ShopPanel" unique_id=447243292]
 layout_mode = 0
@@ -286,21 +287,37 @@ offset_top = 625.0
 offset_right = 46.0
 offset_bottom = 648.0
 
+[node name="TableButton" type="Button" parent="." unique_id=593469864]
+layout_mode = 0
+offset_left = 1016.0
+offset_top = 100.0
+offset_right = 1157.0
+offset_bottom = 193.0
+theme_override_font_sizes/font_size = 21
+text = "Supper Table"
+
+[node name="TablePanel" parent="." unique_id=636007241 instance=ExtResource("5_yiaio")]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 30.0
+offset_right = 1158.0
+offset_bottom = 665.0
+
 [node name="Cutscene" type="TextureRect" parent="." unique_id=294882713]
 layout_mode = 0
-offset_left = -13.0
-offset_top = -5.0
-offset_right = 1164.0
-offset_bottom = 663.0
+offset_left = -15.0
+offset_top = -7.0
+offset_right = 1162.0
+offset_bottom = 661.0
 texture = ExtResource("5_sr62q")
 expand_mode = 2
 
 [node name="DialoguePanel" type="Panel" parent="Cutscene" unique_id=1621061749]
 layout_mode = 0
 offset_left = 503.0
-offset_top = 406.0
-offset_right = 1117.0
-offset_bottom = 649.0
+offset_top = 434.0
+offset_right = 1173.0
+offset_bottom = 667.0
 
 [node name="BakerName" type="Label" parent="Cutscene/DialoguePanel" unique_id=79744668]
 layout_mode = 0
