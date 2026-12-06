@@ -238,9 +238,9 @@ offset_bottom = 584.0
 
 [node name="InventoryLabel" type="Label" parent="." unique_id=89625205]
 layout_mode = 0
-offset_left = 582.0
+offset_left = 537.0
 offset_top = 624.0
-offset_right = 1197.0
+offset_right = 1152.0
 offset_bottom = 647.0
 
 [node name="CropButton" type="Button" parent="." unique_id=590729088]

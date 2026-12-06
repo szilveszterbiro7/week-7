@@ -123,10 +123,13 @@ func _on_buy_bed_pressed():
 	update_inventory()
 	if beds_owned==2:
 		shop_panel.hide()
-		show_cutscene("A second garden bed! Then we can invite the folks at the\nend of the lane too. I'll put another bench by the table.", "Back to the farm")
+		show_cutscene("A second garden bed! Then we can invite the folks at the\nend of the lane too. The first tray of rolls is in the oven.", "Back to the farm")
 	elif beds_owned==5:
 		shop_panel.hide()
-		show_cutscene("Five garden beds! Remember that first carrot you grew?\nNow there's enough for a whole carrot pie. I saved you the first slice.", "Back to the farm")
+		show_cutscene("Five garden beds! Rolls are ready! Right on the table!\nThey came out real tasty!", "Back to the farm")
+	elif beds_owned==10:
+		shop_panel.hide()
+		show_cutscene("Ten garden beds! Remember that first carrot you grew?\nNow there's enough for a whole carrot pie. I saved you the first slice.", "Back to the farm")
 func get_bed_price():
 	return ceili(FIRST_BED_PRICE*pow(PRICE_MULTI,beds_owned-1))
 func new_order():

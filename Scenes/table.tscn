@@ -108,3 +108,13 @@ offset_right = 393.0
 offset_bottom = 390.0
 texture = ExtResource("6_5cpa6")
 expand_mode = 1
+
+[node name="Checklist" type="Label" parent="." unique_id=1435455102]
+layout_mode = 0
+offset_top = 441.0
+offset_right = 256.0
+offset_bottom = 592.0
+theme_override_colors/font_color = Color(0.33993083, 0.3270795, 0.35274446, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
