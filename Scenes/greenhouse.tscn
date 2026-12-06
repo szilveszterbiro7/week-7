@@ -244,16 +244,16 @@ offset_bottom = 647.0
 
 [node name="CropButton" type="Button" parent="." unique_id=590729088]
 layout_mode = 0
-offset_left = 4.0
+offset_left = -1.0
 offset_top = 96.0
-offset_right = 124.0
+offset_right = 119.0
 offset_bottom = 165.0
 
 [node name="ShopPanel" type="Panel" parent="." unique_id=808939316]
 layout_mode = 0
-offset_left = -11.0
+offset_left = -26.0
 offset_top = -5.0
-offset_right = 1202.0
+offset_right = 1187.0
 offset_bottom = 661.0
 
 [node name="BuyBed" type="Button" parent="ShopPanel" unique_id=447243292]
@@ -280,10 +280,18 @@ offset_right = 999.0
 offset_bottom = 52.0
 text = "SHOP"
 
+[node name="TimeLabel" type="Label" parent="." unique_id=174658296]
+layout_mode = 0
+offset_top = 625.0
+offset_right = 46.0
+offset_bottom = 648.0
+
 [node name="Cutscene" type="TextureRect" parent="." unique_id=294882713]
 layout_mode = 0
-offset_right = 1153.0
-offset_bottom = 649.0
+offset_left = -13.0
+offset_top = -5.0
+offset_right = 1164.0
+offset_bottom = 663.0
 texture = ExtResource("5_sr62q")
 expand_mode = 2
 
@@ -301,8 +309,11 @@ offset_top = 17.0
 offset_right = 164.0
 offset_bottom = 53.0
 theme_override_colors/font_color = Color(7.70092e-07, 0.8228721, 0.8964607, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.13333334, 0.3137255, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 4
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 30
 text = "Baker"
 
@@ -321,4 +332,19 @@ offset_top = -361.0
 offset_right = 623.0
 offset_bottom = -316.0
 theme_override_font_sizes/font_size = 25
-text = "Continue"
+
+[node name="LossTitle" type="Label" parent="Cutscene" unique_id=523971027]
+visible = false
+layout_mode = 0
+offset_left = 548.0
+offset_top = 142.0
+offset_right = 1058.0
+offset_bottom = 279.0
+theme_override_colors/font_color = Color(1, 0, 0.015686275, 1)
+theme_override_colors/font_shadow_color = Color(0.2901961, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.23529412, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 100
+text = "YOU LOST!"

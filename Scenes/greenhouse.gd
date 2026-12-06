@@ -22,6 +22,8 @@ const CABBAGE_PRICE:=5
 @onready var cutscene=$Cutscene
 @onready var dialogue_text=$Cutscene/DialoguePanel/DialogueText
 @onready var continue_button=$Cutscene/DialoguePanel/ContinueButton
+@onready var time_label=$TimeLabel
+@onready var loss_title=$Cutscene/LossTitle
 
 var beds_owned:=1
 var carrots:=0
@@ -33,6 +35,8 @@ var selected_crop:="Carrot"
 var cabbages:=0
 var game_started:=false
 var bought_cabbage:=false
+var time_left:=0.0
+var game_over:=false
 
 func _ready():
 	for i in range(beds.get_child_count()):
@@ -53,6 +57,8 @@ func _ready():
 	continue_button.pressed.connect(_on_continue_pressed)
 	show_cutscene("Everyone’s bringing a chair tonight. I promised I’d bring the food.\nCould you pull a carrot for my first batch of rolls?", "Let's bake!")
 func _on_sell_pressed():
+	if game_over:
+		return
 	if carrots<order_carrots or cabbages<order_cabbages:
 		return
 	carrots-=order_carrots
@@ -111,7 +117,7 @@ func _on_buy_bed_pressed():
 	update_inventory()
 	if beds_owned==2:
 		shop_panel.hide()
-		show_cutscene("A second garden bed! Then we can invite the folks at the end of the lane too.\nI'll put another bench by the table.", "Back to the farm")
+		show_cutscene("A second garden bed! Then we can invite the folks at the\nend of the lane too. I'll put another bench by the table.", "Back to the farm")
 func get_bed_price():
 	return ceili(FIRST_BED_PRICE*pow(PRICE_MULTI,beds_owned-1))
 func new_order():
@@ -146,6 +152,8 @@ func new_order():
 			items+="s"
 	var reward:=order_carrots*CARROT_PRICE+order_cabbages*CABBAGE_PRICE
 	order_label.text="Baker's order: %s for %d coins"%[items, reward]
+	time_left=10+order_carrots*5+order_cabbages*9
+	time_label.text="Time left: %d s"%ceili(time_left)
 func _on_buy_cabbage_pressed():
 	if coins<CABBAGE_PACK_PRICE:
 		return
@@ -168,8 +176,21 @@ func show_cutscene(message:String, button_text:String):
 	cutscene.show()
 	continue_button.grab_focus()
 func _on_continue_pressed():
+	if game_over:
+		get_tree().reload_current_scene()
+		return
 	cutscene.hide()
 	if not game_started:
 		game_started=true
 		new_order()
 	update_inventory()
+func _process(delta):
+	if not game_started or game_over or cutscene.visible:
+		return
+	time_left=maxf(0.0,time_left-delta)
+	time_label.text="Time left: %d s"%ceili(time_left)
+	if time_left<=0:
+		game_over=true
+		shop_panel.hide()
+		loss_title.show()
+		show_cutscene("We missed the order, and the guests are arriving.\nShall we try the supper again?", "Try again")
